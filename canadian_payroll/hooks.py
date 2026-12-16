@@ -1,0 +1,24 @@
+app_name = "canadian_payroll"
+app_title = "Canadian Payroll"
+app_publisher = "Leonardo Kogan"
+app_description = "Canadian payroll source deductions (CRA T4127: federal and provincial tax, CPP, CPP2, EI) for Frappe HR"
+app_email = "it@nardo.ca"
+app_license = "agpl-3.0"
+
+required_apps = ["frappe/erpnext", "frappe/hrms"]
+
+after_install = "canadian_payroll.install.after_install"
+after_migrate = "canadian_payroll.install.after_migrate"
+before_uninstall = "canadian_payroll.install.before_uninstall"
+
+doc_events = {
+	"Salary Slip": {
+		"validate": "canadian_payroll.salary_slip.validate",
+	},
+}
+
+scheduler_events = {
+	"daily": [
+		"canadian_payroll.updater.daily",
+	],
+}

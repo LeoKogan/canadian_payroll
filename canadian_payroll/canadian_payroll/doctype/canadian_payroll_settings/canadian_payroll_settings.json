@@ -1,0 +1,130 @@
+{
+ "doctype": "DocType",
+ "name": "Canadian Payroll Settings",
+ "module": "Canadian Payroll",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-16 00:00:00.000000",
+ "modified": "2026-12-16 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "enabled",
+  "default_province",
+  "default_payroll_frequency",
+  "company_section",
+  "company_mappings",
+  "update_section",
+  "auto_check_updates",
+  "approver",
+  "column_break_upd",
+  "last_checked",
+  "last_missing_notice"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "description": "Calculate Canadian source deductions on Salary Slips of the companies below.",
+   "idx": 1
+  },
+  {
+   "fieldname": "default_province",
+   "fieldtype": "Select",
+   "label": "Default Province of Employment",
+   "options": "AB\nBC\nMB\nNB\nNL\nNS\nNT\nNU\nON\nPE\nSK\nYT",
+   "default": "AB",
+   "idx": 2
+  },
+  {
+   "fieldname": "default_payroll_frequency",
+   "fieldtype": "Select",
+   "label": "Default Payroll Frequency",
+   "options": "\nWeekly\nFortnightly\nBimonthly\nMonthly",
+   "description": "Used only when a Salary Slip has no payroll frequency. In Frappe HR, Bimonthly means twice a month.",
+   "idx": 3
+  },
+  {
+   "fieldname": "company_section",
+   "fieldtype": "Section Break",
+   "label": "Companies and Salary Components",
+   "idx": 4
+  },
+  {
+   "fieldname": "company_mappings",
+   "fieldtype": "Table",
+   "label": "Company Mappings",
+   "options": "Canadian Payroll Company Mapping",
+   "idx": 5
+  },
+  {
+   "fieldname": "update_section",
+   "fieldtype": "Section Break",
+   "label": "Yearly CRA Rate Updates",
+   "idx": 6
+  },
+  {
+   "fieldname": "auto_check_updates",
+   "fieldtype": "Check",
+   "label": "Check for New CRA Rates Automatically",
+   "default": "1",
+   "description": "Daily from Dec 15 to Jan 31 and from Jun 1 to Jul 31. New rates are loaded as a Draft and need approval.",
+   "idx": 7
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "Rate Approver",
+   "options": "User",
+   "description": "Gets an email and a notification when new CRA rates are ready to approve.",
+   "idx": 8
+  },
+  {
+   "fieldname": "column_break_upd",
+   "fieldtype": "Column Break",
+   "idx": 9
+  },
+  {
+   "fieldname": "last_checked",
+   "fieldtype": "Datetime",
+   "label": "Last Manual Check",
+   "read_only": 1,
+   "idx": 10
+  },
+  {
+   "fieldname": "last_missing_notice",
+   "fieldtype": "Data",
+   "label": "Last Missing-Rates Reminder (Year)",
+   "read_only": 1,
+   "hidden": 1,
+   "idx": 11
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "issingle": 1
+}

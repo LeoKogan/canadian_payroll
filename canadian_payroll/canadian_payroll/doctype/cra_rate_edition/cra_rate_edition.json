@@ -1,0 +1,170 @@
+{
+ "doctype": "DocType",
+ "name": "CRA Rate Edition",
+ "module": "Canadian Payroll",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-16 00:00:00.000000",
+ "modified": "2026-12-16 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "tax_year",
+  "edition_month",
+  "edition_number",
+  "column_break_1",
+  "status",
+  "effective_date",
+  "approved_by",
+  "approved_on",
+  "check_section",
+  "smoke_test",
+  "engine_note",
+  "source_urls",
+  "files_section",
+  "files"
+ ],
+ "fields": [
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "label": "Tax Year",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "edition_month",
+   "fieldtype": "Select",
+   "label": "Edition",
+   "options": "January\nJuly",
+   "default": "January",
+   "reqd": 1,
+   "in_list_view": 1,
+   "idx": 2
+  },
+  {
+   "fieldname": "edition_number",
+   "fieldtype": "Int",
+   "label": "CRA Edition Number",
+   "description": "For example 122 for the January 2026 T4127 (122nd edition).",
+   "idx": 3
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "idx": 4
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nActive\nSuperseded\nRejected",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "idx": 5
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date",
+   "reqd": 1,
+   "description": "Applies to pay dates on or after this date.",
+   "idx": 6
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1,
+   "idx": 7
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1,
+   "idx": 8
+  },
+  {
+   "fieldname": "check_section",
+   "fieldtype": "Section Break",
+   "label": "Checks",
+   "idx": 9
+  },
+  {
+   "fieldname": "smoke_test",
+   "fieldtype": "Small Text",
+   "label": "Smoke Test",
+   "read_only": 1,
+   "idx": 10
+  },
+  {
+   "fieldname": "engine_note",
+   "fieldtype": "Small Text",
+   "label": "Engine Note",
+   "read_only": 1,
+   "idx": 11
+  },
+  {
+   "fieldname": "source_urls",
+   "fieldtype": "Small Text",
+   "label": "Source URLs",
+   "idx": 12
+  },
+  {
+   "fieldname": "files_section",
+   "fieldtype": "Section Break",
+   "label": "CRA Data Files",
+   "collapsible": 1,
+   "idx": 13
+  },
+  {
+   "fieldname": "files",
+   "fieldtype": "Table",
+   "label": "Files",
+   "options": "CRA Rate File",
+   "idx": 14
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:CRA-{tax_year}-{edition_month}",
+ "title_field": "tax_year"
+}

@@ -1,0 +1,125 @@
+{
+ "doctype": "DocType",
+ "name": "Canadian Payroll Company Mapping",
+ "module": "Canadian Payroll",
+ "custom": 0,
+ "engine": "InnoDB",
+ "creation": "2026-12-16 00:00:00.000000",
+ "modified": "2026-12-16 00:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "company",
+  "employee_section",
+  "federal_tax_component",
+  "provincial_tax_component",
+  "column_break_emp",
+  "cpp_component",
+  "cpp2_component",
+  "ei_component",
+  "employer_section",
+  "employer_cpp_component",
+  "employer_cpp2_component",
+  "column_break_er",
+  "employer_ei_component"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "idx": 1
+  },
+  {
+   "fieldname": "employee_section",
+   "fieldtype": "Section Break",
+   "label": "Employee Deductions",
+   "idx": 2
+  },
+  {
+   "fieldname": "federal_tax_component",
+   "fieldtype": "Link",
+   "label": "Federal Tax Component",
+   "options": "Salary Component",
+   "idx": 3
+  },
+  {
+   "fieldname": "provincial_tax_component",
+   "fieldtype": "Link",
+   "label": "Provincial Tax Component",
+   "options": "Salary Component",
+   "description": "Can be the same component as federal tax to show one combined income tax line.",
+   "idx": 4
+  },
+  {
+   "fieldname": "column_break_emp",
+   "fieldtype": "Column Break",
+   "idx": 5
+  },
+  {
+   "fieldname": "cpp_component",
+   "fieldtype": "Link",
+   "label": "CPP Component",
+   "options": "Salary Component",
+   "idx": 6
+  },
+  {
+   "fieldname": "cpp2_component",
+   "fieldtype": "Link",
+   "label": "CPP2 Component",
+   "options": "Salary Component",
+   "idx": 7
+  },
+  {
+   "fieldname": "ei_component",
+   "fieldtype": "Link",
+   "label": "EI Component",
+   "options": "Salary Component",
+   "idx": 8
+  },
+  {
+   "fieldname": "employer_section",
+   "fieldtype": "Section Break",
+   "label": "Employer Contributions",
+   "description": "Optional. Added to the slip as 'Do Not Include in Total' rows.",
+   "idx": 9
+  },
+  {
+   "fieldname": "employer_cpp_component",
+   "fieldtype": "Link",
+   "label": "Employer CPP Component",
+   "options": "Salary Component",
+   "idx": 10
+  },
+  {
+   "fieldname": "employer_cpp2_component",
+   "fieldtype": "Link",
+   "label": "Employer CPP2 Component",
+   "options": "Salary Component",
+   "idx": 11
+  },
+  {
+   "fieldname": "column_break_er",
+   "fieldtype": "Column Break",
+   "idx": 12
+  },
+  {
+   "fieldname": "employer_ei_component",
+   "fieldtype": "Link",
+   "label": "Employer EI Component",
+   "options": "Salary Component",
+   "description": "1.4 times the employee premium.",
+   "idx": 13
+  }
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 0
+}

@@ -1,0 +1,92 @@
+name: CRA rate update
+
+# Each December (and June/July for a possible mid-year edition) look for a new
+# CRA T4127 edition, add its CSVs to canadian_payroll/cra_data/<year>/csvs,
+# run the tests and open a pull request for a human to review.
+on:
+  schedule:
+    - cron: "17 14 15-31 12 *"   # Dec 15-31, daily
+    - cron: "17 14 1-31 1 *"     # January, daily
+    - cron: "17 14 1 6,7 *"      # Jun 1 and Jul 1 (July edition)
+    - cron: "17 14 15 7 *"       # Jul 15
+  workflow_dispatch:
+    inputs:
+      year:
+        description: Tax year (default from the date)
+        required: false
+      edition:
+        description: jan or jul
+        required: false
+        default: jan
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine and test tools
+        run: |
+          ENGINE=$(python -c "import tomllib;d=tomllib.load(open('pyproject.toml','rb'));print([x for x in d['project']['dependencies'] if x.startswith('t4127')][0].split('@',1)[1].strip())")
+          pip install "t4127-engine @ $ENGINE" pytest
+      - name: Work out which edition to look for
+        id: target
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, os
+          t = datetime.date.today()
+          year = os.environ.get("IN_YEAR") or (t.year + 1 if t.month == 12 else t.year)
+          edition = os.environ.get("IN_EDITION") or ("jul" if t.month in (6, 7) else "jan")
+          print(f"year={year}"); print(f"edition={edition}")
+          PY
+        env:
+          IN_YEAR: ${{ inputs.year }}
+          IN_EDITION: ${{ inputs.edition }}
+      - name: Download CRA CSVs
+        id: download
+        run: |
+          DEST=canadian_payroll/cra_data
+          if t4127 download --year ${{ steps.target.outputs.year }} --edition ${{ steps.target.outputs.edition }} --dest "$DEST" --no-pdfs; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "CRA files not published yet (or moved)."
+            rm -rf "$DEST/${{ steps.target.outputs.year }}/csvs/"*-${{ steps.target.outputs.edition == 'jul' && '07' || '01' }}-*
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check the new data loads and run the tests
+        if: steps.download.outputs.found == 'true'
+        run: |
+          python - <<'PY'
+          from payroll_calc.data.loader import load_cra_data
+          from canadian_payroll.tests import frappe_stub; frappe_stub.install()
+          from canadian_payroll.calculation import compute, EmployeeProfile, EarningLine
+          y = int("${{ steps.target.outputs.year }}")
+          cra = load_cra_data(year=y, data_dir="canadian_payroll/cra_data")
+          r = compute(cra, "Fortnightly", EmployeeProfile(province="AB"), [EarningLine(amount=1200)])
+          print("Smoke test", y, r.as_dict())
+          assert r.federal_tax > 0 and r.cpp > 0 and r.ei > 0
+          PY
+          python -m pytest -q
+      - name: Open pull request
+        if: steps.download.outputs.found == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: cra-rates-${{ steps.target.outputs.year }}-${{ steps.target.outputs.edition }}
+          commit-message: "CRA T4127 ${{ steps.target.outputs.edition }} ${{ steps.target.outputs.year }} rate tables"
+          title: "CRA T4127 rates: ${{ steps.target.outputs.edition }} ${{ steps.target.outputs.year }}"
+          body: |
+            New CRA payroll deduction CSVs downloaded from canada.ca. Tests pass.
+
+            Before merging:
+            - [ ] Read the "What's new" page of the new T4127 edition.
+            - [ ] Check the yearly constants that live in the engine code (federal BPAF range, Alberta K5P threshold, Ontario/BC reductions). If they changed, update the engine fork and the pinned tag in pyproject.toml.
+            - [ ] Compare a few amounts with the CRA PDOC.
+
+            Sites still need to approve the matching CRA Rate Edition in ERPNext before it is used.
+          add-paths: canadian_payroll/cra_data/**
