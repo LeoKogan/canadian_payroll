@@ -51,12 +51,14 @@ that bundles the CRA data inside the package (see that repo's `FORK.md`).
 On a self-hosted bench:
 
 ```bash
-bench get-app https://github.com/<OWNER>/canadian_payroll
+bench get-app https://github.com/LeoKogan/canadian_payroll
 bench --site your.site install-app canadian_payroll
 ```
 
 Installing creates the custom fields below and an **Active** 2026 CRA Rate
-Edition (T4127 122nd edition, January 2026) from the bundled data.
+Edition (T4127 122nd edition, January 2026) from the bundled data. The
+engine also bundles the 2027 (124th edition, January 2027) CSVs, which are used
+for pay dates in 2027 until a 2027 CRA Rate Edition is approved.
 
 ## Setup
 
@@ -160,7 +162,7 @@ and provincial lines in proportion to annual tax; the total is exact.
 
 ```bash
 python -m venv venv && . venv/bin/activate
-pip install "t4127-engine @ git+https://github.com/<OWNER>/T4127-Engine@v0.1.1" pytest
+pip install "t4127-engine @ git+https://github.com/LeoKogan/T4127-Engine@v0.1.1" pytest
 python -m pytest -q          # unit tests, no bench needed (frappe is stubbed)
 ```
 

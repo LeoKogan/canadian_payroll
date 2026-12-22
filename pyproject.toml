@@ -9,9 +9,8 @@ readme = "README.md"
 license = "AGPL-3.0-or-later"
 dynamic = ["version"]
 dependencies = [
-    # Fork of asterling/T4127-Engine with bundled CRA data. Replace <OWNER> with the
-    # GitHub account that hosts the fork before installing (see README).
-    "t4127-engine @ git+https://github.com/<OWNER>/T4127-Engine@v0.1.1",
+    # Fork of asterling/T4127-Engine with bundled CRA data.
+    "t4127-engine @ git+https://github.com/LeoKogan/T4127-Engine@v0.1.1",
 ]
 
 [build-system]

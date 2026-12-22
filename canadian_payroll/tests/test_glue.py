@@ -204,7 +204,7 @@ def test_new_edition_created_as_draft(monkeypatch):
 	frappe.sent.clear()
 	doc = updater.check_edition(2027, "jan", SETTINGS)
 	assert doc.status == "Draft" and str(doc.effective_date) == "2027-01-01"
-	assert len(doc.files) == 21 and "engine was built before 2027" in doc.engine_note
+	assert len(doc.files) == 21 and "already includes 2027 data" in doc.engine_note
 	assert frappe.sent and "approval" in frappe.sent[0]["subject"]
 
 
