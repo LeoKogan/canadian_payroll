@@ -22,3 +22,8 @@ scheduler_events = {
 		"canadian_payroll.updater.daily",
 	],
 }
+
+# Help menu link for donations
+help_menu = [
+	{"label": "Support on Ko-fi", "url": "https://ko-fi.com/leonardokogan", "target": "_blank"},
+]
