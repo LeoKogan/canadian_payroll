@@ -4,6 +4,7 @@ app_publisher = "Leonardo Kogan"
 app_description = "Canadian payroll source deductions (CRA T4127: federal and provincial tax, CPP, CPP2, EI) for Frappe HR"
 app_email = "it@nardo.ca"
 app_license = "agpl-3.0"
+app_logo_url = "/assets/canadian_payroll/images/canadian_payroll.svg"
 
 required_apps = ["frappe/erpnext", "frappe/hrms"]
 
