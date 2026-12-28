@@ -23,7 +23,10 @@ scheduler_events = {
 	],
 }
 
-# Help menu link for donations
+
+# Help menu links
 help_menu = [
+	{"label": "Report Bug", "url": "https://github.com/LeoKogan/canadian_payroll/issues/new?template=bug_report.yml", "target": "_blank"},
+	{"label": "Request Feature", "url": "https://github.com/LeoKogan/canadian_payroll/issues/new?template=feature_request.yml", "target": "_blank"},
 	{"label": "Support on Ko-fi", "url": "https://ko-fi.com/leonardokogan", "target": "_blank"},
 ]
