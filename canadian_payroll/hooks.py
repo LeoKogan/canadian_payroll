@@ -8,6 +8,15 @@ app_logo_url = "/assets/canadian_payroll/images/canadian_payroll.svg"
 
 required_apps = ["frappe/erpnext", "frappe/hrms"]
 
+add_to_apps_screen = [
+	{
+		"name": "canadian_payroll",
+		"logo": "/assets/canadian_payroll/images/canadian_payroll.svg",
+		"title": "Canadian Payroll",
+		"route": "/app/canadian-payroll",
+	}
+]
+
 after_install = "canadian_payroll.install.after_install"
 after_migrate = "canadian_payroll.install.after_migrate"
 before_uninstall = "canadian_payroll.install.before_uninstall"
