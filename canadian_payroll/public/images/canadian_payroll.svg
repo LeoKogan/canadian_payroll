@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#ef4444"/>
+  <rect x="14" y="14" width="36" height="36" rx="4" fill="#fff"/>
+  <rect x="18" y="18" width="28" height="8" fill="#fecaca"/>
+  <text x="32" y="24" font-family="Arial, sans-serif" font-size="6" font-weight="bold" fill="#ef4444" text-anchor="middle">CAD</text>
+  <rect x="18" y="30" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="26" y="30" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="34" y="30" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="18" y="38" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="26" y="38" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="34" y="38" width="6" height="6" rx="1" fill="#fee2e2" stroke="#ef4444" stroke-width="0.5"/>
+  <rect x="42" y="30" width="6" height="14" rx="1" fill="#ef4444"/>
+  <path d="M32 48l-6 4h12l-6-4z" fill="#ef4444"/>
+</svg>
