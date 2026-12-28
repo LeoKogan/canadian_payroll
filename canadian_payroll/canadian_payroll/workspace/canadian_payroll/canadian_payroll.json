@@ -1,0 +1,84 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"hdr_main\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Canadian Payroll</b></span>\",\"col\":12}},{\"id\":\"sc_settings\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Canadian Payroll Settings\",\"col\":4}},{\"id\":\"sc_rates\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"CRA Tax Rates\",\"col\":4}}]",
+ "creation": "2026-12-28 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calculator",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Canadian Payroll",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Canadian Payroll Settings",
+   "link_count": 0,
+   "link_to": "Canadian Payroll Settings",
+   "link_type": "DocType",
+   "onboard": 1,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tax Rates",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CRA Federal Tax",
+   "link_count": 0,
+   "link_to": "CRA Federal Tax",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CRA Provincial Tax",
+   "link_count": 0,
+   "link_to": "CRA Provincial Tax",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-28 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Canadian Payroll",
+ "name": "Canadian Payroll",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "color": "red",
+   "doc_view": "",
+   "label": "Canadian Payroll Settings",
+   "link_to": "Canadian Payroll Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "Canadian Payroll"
+}
