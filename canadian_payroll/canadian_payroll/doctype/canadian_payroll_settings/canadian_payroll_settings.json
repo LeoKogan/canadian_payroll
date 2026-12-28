@@ -5,7 +5,7 @@
  "custom": 0,
  "engine": "InnoDB",
  "creation": "2026-12-16 00:00:00.000000",
- "modified": "2026-12-16 00:00:00.000000",
+ "modified": "2026-12-28 00:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "field_order": [
@@ -19,7 +19,11 @@
   "approver",
   "column_break_upd",
   "last_checked",
-  "last_missing_notice"
+  "last_missing_notice",
+  "holiday_section",
+  "auto_sync_holidays",
+  "column_break_hol",
+  "holiday_weekly_off"
  ],
  "fields": [
   {
@@ -100,6 +104,33 @@
    "read_only": 1,
    "hidden": 1,
    "idx": 11
+  },
+  {
+   "fieldname": "holiday_section",
+   "fieldtype": "Section Break",
+   "label": "Statutory Holidays",
+   "idx": 12
+  },
+  {
+   "fieldname": "auto_sync_holidays",
+   "fieldtype": "Check",
+   "label": "Update Holiday Lists Automatically",
+   "default": "1",
+   "description": "On December 31, loads next year's holidays from canada-holidays.ca into a Holiday List per province in use. Also creates this year's lists if they are missing. You still assign the lists yourself.",
+   "idx": 13
+  },
+  {
+   "fieldname": "column_break_hol",
+   "fieldtype": "Column Break",
+   "idx": 14
+  },
+  {
+   "fieldname": "holiday_weekly_off",
+   "fieldtype": "Select",
+   "label": "Weekly Days Off in New Lists",
+   "options": "Saturday and Sunday\nSunday\nNone",
+   "default": "Saturday and Sunday",
+   "idx": 15
   }
  ],
  "permissions": [

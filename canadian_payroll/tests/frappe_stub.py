@@ -74,6 +74,7 @@ def install():
 
 	utils = types.ModuleType("frappe.utils")
 	utils.flt = flt
+	utils.cint = lambda v: int(flt(v))
 	utils.getdate = getdate
 	utils.nowdate = lambda: date.today().isoformat()
 	utils.now_datetime = datetime.now
