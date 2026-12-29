@@ -63,11 +63,11 @@ jobs:
         if: steps.download.outputs.found == 'true'
         run: |
           python - <<'PY'
-          from payroll_calc.data.loader import load_cra_data
           from canadian_payroll.tests import frappe_stub; frappe_stub.install()
+          from canadian_payroll.rate_editions import bundled_rows, load_rows
           from canadian_payroll.calculation import compute, EmployeeProfile, EarningLine
           y = int("${{ steps.target.outputs.year }}")
-          cra = load_cra_data(year=y, data_dir="canadian_payroll/cra_data")
+          cra = load_rows(bundled_rows(y), y)
           r = compute(cra, "Fortnightly", EmployeeProfile(province="AB"), [EarningLine(amount=1200)])
           print("Smoke test", y, r.as_dict())
           assert r.federal_tax > 0 and r.cpp > 0 and r.ei > 0
