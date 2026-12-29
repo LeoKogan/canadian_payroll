@@ -141,6 +141,30 @@ download fails.
 > new edition shows a note when the installed engine predates that year; update
 > the app (and the pinned engine tag) before approving.
 
+## Statutory holidays
+
+**Sync Statutory Holidays** in Canadian Payroll Settings loads a year's
+provincial holidays from the [Canada Holidays API](https://canada-holidays.ca/api)
+into ERPNext Holiday Lists named like *Canada AB 2027*: one for the default
+province and one for each province set on an active employee.
+
+*Update Holiday Lists Automatically* (on by default) does this by itself every
+**December 31** for the next year. On other days it only creates this year's lists
+if they are missing, so a failed December 31 run is retried daily from January 1.
+
+- Holidays use the **observed** date (a holiday on a weekend moves to the
+  weekday off).
+- New lists also get weekly days off (Saturday and Sunday by default).
+- Syncing an existing list only adds missing holidays; it never changes or
+  removes rows.
+- Lists are **not assigned** to companies or employees. Review them, then assign
+  them in ERPNext/HRMS. Once assigned, they can affect working days, leave and
+  attendance.
+- Statutory holiday *pay* is not calculated; add it as an earning.
+
+The API is a third-party service, not a government one. Check the dates against
+your province's employment standards.
+
 ## Payroll Deduction Check report
 
 *Payroll Deduction Check* (Script Report on Salary Slip) recalculates every slip
