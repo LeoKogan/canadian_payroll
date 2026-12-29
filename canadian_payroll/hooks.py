@@ -30,6 +30,7 @@ doc_events = {
 scheduler_events = {
 	"daily": [
 		"canadian_payroll.updater.daily",
+		"canadian_payroll.holidays.daily",
 	],
 }
 
