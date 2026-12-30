@@ -1,6 +1,8 @@
 """Load CRA rate data from CRA Rate Edition records (or the engine's bundled data)."""
 
+import csv
 import hashlib
+import io
 import shutil
 import tempfile
 from pathlib import Path
@@ -40,14 +42,45 @@ def write_files(rows, folder: Path) -> Path:
 	return folder
 
 
+def fill_first_thresholds(content: str) -> str:
+	"""Write the 0 that the CRA sometimes leaves out of Table 8.1 as the first income threshold.
+
+	The January 2027 file has a blank there for AB and NL. The engine drops blanks, which
+	would move every threshold one bracket down and tax higher incomes at too low a rate.
+	"""
+	rows = list(csv.reader(io.StringIO(content or "")))
+	for row in rows:
+		if len(row) > 2 and row[1].strip() == "A" and not row[2].strip():
+			row[2] = "0"
+	out = io.StringIO()
+	csv.writer(out, lineterminator="\n").writerows(rows)
+	return out.getvalue()
+
+
+def check_brackets(cra):
+	"""Refuse tax brackets that are out of step: each constant must follow from the thresholds and rates."""
+	for name, params in {"Federal": cra.federal, **cra.provinces}.items():
+		brackets = params.brackets
+		if not brackets or brackets[0].threshold != 0:
+			raise ValueError(f"{name}: the first tax bracket does not start at 0")
+		constant = 0
+		for lower, upper in zip(brackets, brackets[1:]):
+			constant += upper.threshold * (upper.rate - lower.rate)
+			if abs(constant - upper.constant) > 2:  # the CRA rounds to whole dollars
+				raise ValueError(f"{name}: the constant for the bracket from {upper.threshold} does not match its rates")
+
+
 def load_rows(rows, year: int):
 	"""Parse CRA CSV rows (file_name, content) into engine data."""
+	rows = [(n, fill_first_thresholds(c) if n.startswith("rtsncmtrshldcnstnt") else c) for n, c in rows]
 	tmp = Path(tempfile.mkdtemp(prefix="cra_"))
 	try:
 		write_files(rows, tmp)
-		return load_cra_data(data_path=tmp, year=year)
+		cra = load_cra_data(data_path=tmp, year=year)
 	finally:
 		shutil.rmtree(tmp, ignore_errors=True)
+	check_brackets(cra)
+	return cra
 
 
 def decode_csv(raw: bytes) -> str:
@@ -98,7 +131,7 @@ def cra_data_for_date(on_date):
 	if root is not None:
 		key = ("bundled", on_date.year)
 		if key not in _CACHE:
-			_CACHE[key] = load_cra_data(year=on_date.year, data_dir=root)
+			_CACHE[key] = load_rows(bundled_rows(on_date.year), on_date.year)
 		return _CACHE[key], f"bundled-{on_date.year}"
 	raise CanadianPayrollError(
 		f"No approved CRA Rate Edition for {on_date.year}. Approve the {on_date.year} edition in "
